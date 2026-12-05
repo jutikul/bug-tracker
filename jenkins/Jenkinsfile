@@ -153,16 +153,15 @@ pipeline {
                     sh 'k6 run script.js'
                 }
             }
-            // post {
-            //     always {
-            //         junit 'tests-perf/perf-results.xml'
-            //         publishHTML target: [
-            //             reportDir: 'tests-perf',
-            //             reportFiles: 'index.html',
-            //             reportName: 'Perf Test Report'
-            //         ]
-            //     }
-            // }
+            post {
+                always {
+                    publishHTML target: [
+                        reportDir: 'tests-perf',
+                        reportFiles: 'perf-results.html',
+                        reportName: 'Performance Test Results Report'
+                    ]
+                }
+            }
         }
     
     }
