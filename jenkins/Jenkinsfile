@@ -71,7 +71,7 @@ pipeline {
         }
             }
         }
-        stage('Launch Application') {  //launch the application using Docker on the Jenkins agent
+        stage('Launch Application') {  //don't forget to run docker start jenkins-docker before launch the application using Docker on the Jenkins agent
             agent {
                 docker {
                     image 'docker:27.5.1'
@@ -83,6 +83,25 @@ pipeline {
                 sh 'docker compose up --build -d'
             }
         }
+    
+        stage('API Tests') { 
+            agent {
+                docker {
+                    image 'mcr.microsoft.com/playwright:v1.50.0-jammy'
+                    reuseNode true
+                    args '-u 0 --network=host'
+                }
+            }
+            steps {
+                dir('tests-api') { //folder name
+                    sh 'npx wait-port http://localhost:8080/api/health -t 30000'
+
+                    sh 'npm ci'
+                    sh 'npm playwright test'
+                }
+            }
+        }
+    
     }
     post {
         always {
