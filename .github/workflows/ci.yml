@@ -190,7 +190,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: performance-raw-results
-          path: ./tests-perf/summary.json
+          path: summary.json
           retention-days: 30
 
       - name: Upload Performance HTML Report
@@ -198,7 +198,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: performance-html-report
-          path: ./tests-perf/perf-results.html
+          path: perf-results.html
           retention-days: 30
 
       - name: Publish API Test Results
