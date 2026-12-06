@@ -90,7 +90,7 @@ jobs:
     if: github.event_name == 'pull_request'
     needs: [unit-tests-backend, unit-tests-frontend]
     runs-on: ubuntu-latest
-    permissions: 
+    permissions:
       pull-requests: write
     steps:
       - name: Create Backend Coverage Comment
@@ -113,3 +113,38 @@ jobs:
             ``` 
             ${{ needs.unit-tests-frontend.outputs.coverage }}
             ```
+  api-tests:
+    needs: [unit-tests-backend, unit-tests-frontend]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Launch Application
+        run: |
+          docker compose up --build -d
+          npx wait-port http://localhost:8080/api/health -t 30000
+
+    #   - name: Set up Node.js
+    #     uses: actions/setup-node@v3
+    #     with:
+    #       node-version: "20"
+    #       cache: "npm"
+    #       cache-dependency-path: bugtracker-frontend/package-lock.json
+
+    #   - name: Execute API Tests
+    #     run: |
+    #       npm ci
+    #       npm run test:api | tee full_output_api.txt
+    #       echo "## API Test Output" >> $GITHUB_STEP_SUMMARY
+    #       echo '```' >> $GITHUB_STEP_SUMMARY
+    #       cat full_output_api.txt >> $GITHUB_STEP_SUMMARY
+    #       echo '```' >> $GITHUB_STEP_SUMMARY
+
+    #       echo "report<<EOF" >> $GITHUB_OUTPUT
+    #       cat full_output_api.txt >> $GITHUB_OUTPUT
+    #       echo "EOF" >> $GITHUB_OUTPUT
+    #     id: test-api
+    # outputs:
+    #   coverage: ${{ steps.test-api.outputs.report }}
