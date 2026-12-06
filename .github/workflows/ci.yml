@@ -150,6 +150,15 @@ jobs:
           name: api-test-playwright-report
           path: ./tests-api/playwright-report/
           retention-days: 30
+
+      - name: Publish API Test Results
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: api-test-results
+          path: ./tests-api/test-results/*.xml
+          reporter: jest-junit
+
     #   - name: Set up Node.js
     #     uses: actions/setup-node@v3
     #     with:
